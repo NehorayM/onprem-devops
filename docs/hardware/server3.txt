@@ -1,0 +1,32 @@
+host=server3 os=Ubuntu 26.04 LTS kernel=7.0.0-14-generic up=up 8 minutes date=2026-12-20T13:35:45Z
+model=Hewlett-Packard HP EliteDesk 800 G1 SFF bios=L01 v02.57 12/11/2014 board=1998
+boot=UEFI
+CPU(s):                                  4
+Model name:                              Intel(R) Core(TM) i5-4570 CPU @ 3.20GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      89%
+CPU max MHz:                             3600.0000
+Virtualization:                          VT-x
+L3 cache:                                6 MiB (1 instance)
+kvm=/dev/kvm avx=aes avx avx2 sse4_2 
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       518Mi        14Gi       1.5Mi       574Mi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -1
+NAME                        SIZE TYPE TRAN   ROTA FSTYPE      MOUNTPOINTS MODEL
+sda                       465.8G disk sata      1                         ST500DM002-1BD14
+├─sda1                        1G part           1 vfat        /boot/efi   
+├─sda2                        2G part           1 ext4        /boot       
+└─sda3                    462.7G part           1 LVM2_member             
+  └─ubuntu--vg-ubuntu--lv   462G lvm            1 ext4        /           
+sr0                        1024M rom  sata      0                         hp CDDVDW SN-208FB
+/dev/mapper/ubuntu--vg-ubuntu--lv  454G  6.8G  424G   2% /
+00:02.0 VGA compatible controller: Intel Corporation Xeon E3-1200 v3/4th Gen Core Processor Integrated Graphics Controller (rev 06)
+00:19.0 Ethernet controller: Intel Corporation Ethernet Connection I217-LM (rev 04)
+00:1f.2 SATA controller: Intel Corporation 8 Series/C220 Series Chipset Family 6-port SATA Controller 1 [AHCI mode] (rev 04)
+nic=eno1 mac=8c:dc:d4:36:32:3b speed=1000 state=up
+eno1             UP             10.1.50.12/16 
+temps=27800 29800 39000 

@@ -1,0 +1,31 @@
+host=server1 os=Ubuntu 26.04 LTS kernel=7.0.0-14-generic up=up 28 minutes date=2026-12-20T13:35:45Z
+model=Dell Inc. OptiPlex 7050 bios=1.5.2 06/19/2017 board=0NW6H5
+boot=BIOS
+CPU(s):                                  4
+Model name:                              Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      35%
+CPU max MHz:                             3600.0000
+Virtualization:                          VT-x
+L3 cache:                                6 MiB (1 instance)
+kvm=/dev/kvm avx=aes avx avx2 sse4_2 
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       527Mi        14Gi       1.6Mi       408Mi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -1
+NAME                        SIZE TYPE TRAN   ROTA FSTYPE      MOUNTPOINTS MODEL
+sda                       465.8G disk sata      1                         TOSHIBA MQ01ACF0
+├─sda1                        1M part           1                         
+├─sda2                        2G part           1 ext4        /boot       
+└─sda3                    463.8G part           1 LVM2_member             
+  └─ubuntu--vg-ubuntu--lv 463.8G lvm            1 ext4        /           
+/dev/mapper/ubuntu--vg-ubuntu--lv  456G  6.8G  426G   2% /
+00:02.0 VGA compatible controller: Intel Corporation Skylake-S GT2 [HD Graphics 530] (rev 06)
+00:17.0 SATA controller: Intel Corporation 200 Series PCH SATA controller [AHCI mode]
+00:1f.6 Ethernet controller: Intel Corporation Ethernet Connection (5) I219-LM
+nic=enp0s31f6 mac=d8:9e:f3:13:84:97 speed=1000 state=up
+enp0s31f6        UP             10.1.50.10/16 
+temps=27800 29800 30000 

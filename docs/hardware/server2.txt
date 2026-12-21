@@ -1,0 +1,32 @@
+host=server2 os=Ubuntu 26.04 LTS kernel=7.0.0-14-generic up=up 7 minutes date=2026-12-20T13:35:46Z
+model=HP HP EliteDesk 800 G4 SFF bios=Q01 Ver. 02.04.01 09/13/2018 board=83E1
+boot=UEFI
+CPU(s):                                  6
+Model name:                              Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      6
+Socket(s):                               1
+CPU(s) scaling MHz:                      36%
+CPU max MHz:                             4100.0000
+Virtualization:                          VT-x
+L3 cache:                                9 MiB (1 instance)
+kvm=/dev/kvm avx=aes avx avx2 sse4_2 
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       543Mi        14Gi       1.6Mi       289Mi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -1
+NAME                        SIZE TYPE TRAN   ROTA FSTYPE      MOUNTPOINTS MODEL
+nvme0n1                   238.5G disk nvme      0                         WDC PC SN520 SDAPNUW-256G-1006
+├─nvme0n1p1                   1G part nvme      0 vfat        /boot/efi   
+├─nvme0n1p2                   2G part nvme      0 ext4        /boot       
+└─nvme0n1p3               235.4G part nvme      0 LVM2_member             
+  └─ubuntu--vg-ubuntu--lv   100G lvm            0 ext4        /           
+/dev/mapper/ubuntu--vg-ubuntu--lv   98G  6.8G   87G   8% /
+00:02.0 VGA compatible controller: Intel Corporation CoffeeLake-S GT2 [UHD Graphics 630]
+00:17.0 SATA controller: Intel Corporation Cannon Lake PCH SATA AHCI Controller (rev 10)
+00:1f.6 Ethernet controller: Intel Corporation Ethernet Connection (7) I219-LM (rev 10)
+01:00.0 Non-Volatile memory controller: Sandisk Corp WD Blue SN500 / PC SN520 x2 M.2 2280 NVMe SSD (rev 01)
+nic=eno1 mac=c8:d9:d2:11:d3:85 speed=1000 state=up
+eno1             UP             10.1.50.11/16 
+temps=30000 32000 36000 

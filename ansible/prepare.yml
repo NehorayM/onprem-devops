@@ -1,0 +1,58 @@
+# Prepares the servers for Kubernetes. Does not install Kubernetes itself.
+# Run per server, because each one has its own sudo password:
+#   ansible-playbook prepare.yml -K --limit server1
+- name: Prepare servers for Kubernetes
+  hosts: k8s
+  become: true
+  tasks:
+    - name: Make the servers know each other by name
+      ansible.builtin.blockinfile:
+        path: /etc/hosts
+        marker: "# {mark} ANSIBLE k8s servers"
+        block: |
+          {% for h in groups['k8s'] | sort %}
+          {{ hostvars[h].ansible_host }} {{ h }}
+          {% endfor %}
+
+    - name: Install base packages (nfs-common and open-iscsi are for storage)
+      ansible.builtin.apt:
+        name: [curl, ca-certificates, gnupg, nfs-common, open-iscsi]
+        state: present
+        update_cache: true
+
+    - name: Keep swap off after a reboot
+      ansible.builtin.replace:
+        path: /etc/fstab
+        regexp: '^([^#\s]\S*\s+\S+\s+swap\s.*)$'
+        replace: '# \1'
+        backup: true
+
+    - name: Turn swap off now
+      ansible.builtin.command: swapoff -a
+      when: ansible_swaptotal_mb > 0
+      changed_when: true
+
+    - name: Load kernel modules at boot
+      ansible.builtin.copy:
+        dest: /etc/modules-load.d/k8s.conf
+        content: |
+          overlay
+          br_netfilter
+        mode: "0644"
+
+    - name: Load kernel modules now
+      ansible.builtin.command: modprobe -a overlay br_netfilter
+      changed_when: false
+
+    - name: Set kernel network settings
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/99-k8s.conf
+        content: |
+          net.ipv4.ip_forward = 1
+          net.bridge.bridge-nf-call-iptables = 1
+          net.bridge.bridge-nf-call-ip6tables = 1
+        mode: "0644"
+
+    - name: Apply kernel network settings
+      ansible.builtin.command: sysctl -p /etc/sysctl.d/99-k8s.conf
+      changed_when: false

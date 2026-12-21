@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיכום הקמת התשתית</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1f2328;--soft:#5b636d;--line:#dfe2e6;--accent:#0b6e5f;--tint:#e8f3f0;--wait:#8a5a00;--waitbg:#fdf3dc}
+@media(prefers-color-scheme:dark){:root{--bg:#15181b;--card:#1d2125;--ink:#e7eaed;--soft:#a3abb4;--line:#343a41;--accent:#62c7b3;--tint:#1c302c;--wait:#f0c36a;--waitbg:#33290f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI","Noto Sans Hebrew",Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:2rem;line-height:1.25;margin:0 0 8px}
+h2{font-size:1.35rem;margin:44px 0 12px}
+h3{font-size:1.08rem;margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{color:var(--soft);margin-bottom:24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:12px 0}
+.ex{background:var(--tint);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.ex b{color:var(--accent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:right;vertical-align:top}
+th{background:var(--tint)}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font:.92em ui-monospace,Consolas,monospace}
+.net{display:grid;gap:8px;justify-items:center;text-align:center;margin:16px 0}
+.box{background:var(--card);border:2px solid var(--accent);border-radius:8px;padding:8px 16px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.line{width:2px;height:18px;background:var(--accent)}
+.small{font-size:.86rem;color:var(--soft)}
+.ok{color:var(--accent);font-weight:600}
+.wait{color:var(--wait);background:var(--waitbg);font-weight:600;border-radius:6px;padding:1px 8px}
+li{margin:6px 0}
+@media(max-width:560px){.row{grid-template-columns:repeat(2,1fr)}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>מה בנינו עד עכשיו</h1>
+<p class="lead">סיכום הקמת התשתית לפרויקט, נכון ל־20 בדצמבר 2026 בשעה 16:30</p>
+
+<p>לקחנו שלושה מחשבים רגילים וסוויץ' ישן והפכנו אותם לרשת אחת שעובדת. כל שרת קיבל כתובת קבועה, יש לו אינטרנט, והתחברנו אליו מהמחשב שלך. עכשיו אנחנו מתקינים את השרתים מחדש עם <code>Ubuntu 24.04</code> כדי שנוכל להקים עליהם <code>OpenStack</code>.</p>
+
+<h2>איך הכול מחובר</h2>
+<div class="net">
+  <div class="box">ראוטר הארגון<br><code>10.1.0.254</code></div>
+  <div class="line"></div>
+  <div class="box">הסוויץ' שלנו<br><code>10.1.0.33</code></div>
+  <div class="line"></div>
+  <div class="row">
+    <div class="box">המחשב שלך<br><code>10.1.0.87</code></div>
+    <div class="box">server1<br><code>10.1.50.10</code></div>
+    <div class="box">server2<br><code>10.1.50.11</code></div>
+    <div class="box">server3<br><code>10.1.50.12</code></div>
+  </div>
+</div>
+<p class="small">הקיר מחובר לפורט 1 והמחשב שלך לפורט 3. השרתים בפורטים 5, 7 ו־9. הכתובות של הסוויץ' ושל המחשב שלך אוטומטיות ועשויות להשתנות.</p>
+
+<h2>השלבים שעברנו</h2>
+
+<div class="step">
+<h3>1. הכרנו את הרשת</h3>
+<p>בדקנו מה טווח הכתובות, מי הראוטר ואילו כתובות תפוסות. בחרנו לשרתים אזור שבו אף מכשיר לא ענה.</p>
+<p class="ex"><b>דוגמה</b> לפני שעוברים לבניין חדש בודקים אילו דירות ריקות, כדי לא להיכנס לדירה של מישהו אחר.</p>
+</div>
+
+<div class="step">
+<h3>2. תיקנו את הסוויץ'</h3>
+<p>הנוריות דלקו אבל שום מידע לא עבר. חיברנו את המחשב ישר לקיר והרשת עבדה, וכך ידענו שהבעיה בסוויץ'. גילינו שיש בו הגדרות ישנות, איפסנו אותו להגדרות יצרן והרשת חזרה.</p>
+<p class="ex"><b>דוגמה</b> כשמנורה לא נדלקת מחברים אותה לשקע אחר. אם היא נדלקת, המנורה תקינה והשקע הוא הבעיה.</p>
+</div>
+
+<div class="step">
+<h3>3. נתנו לכל שרת כתובת קבועה</h3>
+<p>בהתקנה הראשונה הכתובת לא נשמרה, והשרת נתקע בעלייה כי חיכה לרשת. הגדרנו אותה ידנית בקובץ של <code>netplan</code>. ב־server2 וב־server3 ראינו שהיא נשמרת גם אחרי הפעלה מחדש.</p>
+<p class="ex"><b>דוגמה</b> חנות שמשנה כתובת כל שבוע תאבד לקוחות. גם שרת צריך כתובת שלא זזה.</p>
+</div>
+
+<div class="step">
+<h3>4. כניסה עם מפתח במקום סיסמה</h3>
+<p>התקנו בשרתים את המפתח הציבורי של המחשב שלך. כך אפשר להתחבר ב־<code>SSH</code> בלי להקליד סיסמה, וזה מה שמאפשר אוטומציה.</p>
+<p class="ex"><b>דוגמה</b> כמו שלט לחניון. השער מזהה אותך ונפתח, בלי להקיש קוד בכל פעם.</p>
+</div>
+
+<div class="step">
+<h3>5. חיברנו את Ansible</h3>
+<p><code>Ansible</code> רץ מהמחשב שלך ושולח הוראות לכל השרתים יחד. בדקנו ושלושתם ענו. בשרתים עצמם לא היה צריך להתקין כלום.</p>
+<p class="ex"><b>דוגמה</b> מנהל ששולח הודעה אחת לקבוצה, במקום להתקשר לכל עובד בנפרד.</p>
+</div>
+
+<div class="step">
+<h3>6. הגנו על הסוויץ' בסיסמה</h3>
+<p>האיפוס מחק גם את הסיסמה הישנה, אז הגדרת סיסמה חדשה ושמרנו אותה בסוויץ'. היא נמצאת בתיקייה <code>secrets</code> שלא עולה ל־<code>Git</code>.</p>
+<p class="ex"><b>דוגמה</b> אחרי שמחליפים מנעול דואגים מיד למפתח חדש, כדי שהדלת לא תישאר פתוחה.</p>
+</div>
+
+<div class="step">
+<h3>7. עברנו ל־Ubuntu 24.04</h3>
+<p>הפרויקט דורש <code>OpenStack</code>. הכלי שבחרנו להתקנה, <code>Kolla-Ansible</code>, לא תומך ב־26.04 אלא ב־24.04. הכנו כונן התקנה חדש ובדקנו שהוא נכתב בלי שגיאות.</p>
+<p class="ex"><b>דוגמה</b> לפני שקונים רהיט בודקים שהוא נכנס בדלת. עדיף לגלות את זה כשהבית עוד ריק.</p>
+</div>
+
+<h2>השרתים</h2>
+<div class="scroll">
+<table>
+<tr><th></th><th>server1</th><th>server2</th><th>server3</th></tr>
+<tr><th>דגם</th><td>Dell OptiPlex 7050</td><td>HP EliteDesk 800 G4</td><td>HP EliteDesk 800 G1</td></tr>
+<tr><th>מעבד</th><td>4 ליבות</td><td>6 ליבות</td><td>4 ליבות</td></tr>
+<tr><th>זיכרון</th><td>כ־16GB</td><td>כ־16GB</td><td>כ־16GB</td></tr>
+<tr><th>דיסק</th><td>466GB רגיל</td><td>238GB מהיר</td><td>466GB רגיל</td></tr>
+<tr><th>תפקיד מתוכנן</th><td>הרצת מכונות</td><td>שרת ראשי</td><td>הרצת מכונות</td></tr>
+<tr><th>Ubuntu 24.04</th><td><span class="wait">בהתקנה</span></td><td><span class="wait">עוד לא</span></td><td><span class="wait">עוד לא</span></td></tr>
+</table>
+</div>
+<p class="small">server2 הוא הראשי כי רק לו יש דיסק מהיר.</p>
+
+<h2>החלטות שקיבלנו</h2>
+<div class="scroll">
+<table>
+<tr><th>החלטה</th><th>למה</th></tr>
+<tr><td>כל השרתים ברשת אחת, <code>VLAN 1</code></td><td>רשת נפרדת בלי ניתוב הייתה מנתקת אותם מהאינטרנט ומהמחשב שלך</td></tr>
+<tr><td><code>OpenStack</code> מתחת ל־<code>Kubernetes</code></td><td>דרישה של הפרויקט</td></tr>
+<tr><td>התקנה עם <code>Kolla-Ansible</code></td><td>מתאים לחומרה שלנו ופשוט יותר מהחלופות</td></tr>
+</table>
+</div>
+
+<h2>מה נשאר לעשות</h2>
+<ol>
+<li>לסיים את ההתקנה מחדש בשלושת השרתים</li>
+<li>לחזור על מה שנמחק בהתקנה, כלומר כניסה עם מפתח והרחבת הדיסק ב־server2</li>
+<li>לקבל ממנהל הרשת אישור לכתובות של השרתים, ועוד כ־20 כתובות למכונות הווירטואליות</li>
+<li>להשיג מתאם רשת שני ל־server2</li>
+<li>להתקין <code>OpenStack</code>, ואחריו <code>Kubernetes</code> בתוך מכונות וירטואליות</li>
+</ol>
+
+<h2>מילון קצר</h2>
+<div class="scroll">
+<table>
+<tr><th>מושג</th><th>במילים פשוטות</th></tr>
+<tr><td><code>Switch</code></td><td>קופסה שמחברת כמה מחשבים לאותה רשת</td></tr>
+<tr><td><code>Gateway</code></td><td>הדלת מהרשת שלנו לאינטרנט</td></tr>
+<tr><td><code>DHCP</code></td><td>שירות שמחלק כתובות אוטומטית</td></tr>
+<tr><td><code>Static IP</code></td><td>כתובת קבועה שלא משתנה</td></tr>
+<tr><td><code>VLAN</code></td><td>חלוקה של סוויץ' אחד לכמה רשתות נפרדות</td></tr>
+<tr><td><code>SSH</code></td><td>התחברות מאובטחת לשרת מרחוק</td></tr>
+<tr><td><code>OpenStack</code></td><td>תוכנה שהופכת שרתים פיזיים לענן פרטי</td></tr>
+</table>
+</div>
+</main>
+</body>
+</html>

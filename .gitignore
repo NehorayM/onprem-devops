@@ -1,0 +1,17 @@
+# secrets never go to git
+secrets/
+*.pem
+*.key
+.env
+*vault-token*
+passwords.yml
+
+# personal files
+CLAUDE.local.md
+.claude/settings.local.json
+
+# junk
+*.retry
+*.iso
+*.img
+.DS_Store
