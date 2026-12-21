@@ -8,13 +8,13 @@ One row per claim. Remove the row when you are done (`/release`). A claim older 
 
 | Resource | Owner | Since | Doing |
 |---|---|---|---|
-| server4 | nehoray | 2026-12-20 | Ubuntu 24.04 install, then SSH and sudo |
 | server5 | nehoray | 2026-12-20 | Reinstall with ESXi 8 |
 
 Resources: `server1` … `server5`, `switch`, `ansible/`, `openstack`, `vault`, `gitlab`, or any service name.
 
 ## Next up (unclaimed)
 
+- [ ] Decide server4 role (OpenStack compute?).
 - [ ] Get a USB network adapter for server2 (second NIC for Kolla-Ansible).
 - [ ] Ask the network admin the questions in `docs/network.md`.
 - [ ] Prepare Kolla-Ansible config (`globals.yml`, multinode inventory). Decide the deploy host.

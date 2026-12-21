@@ -50,7 +50,7 @@ Later phase (out of scope now): move to Azure with managed services and Terrafor
 ## Current phase (update when it changes)
 
 - server1-3: Ubuntu 24.04.5 installed, SSH keys and passwordless sudo work. Next: Kolla-Ansible (server2 controller + network, server1/3 compute).
-- server4: Ubuntu 24.04 being installed.
+- server4: Ubuntu 24.04.5 ready at `10.1.50.13`, role not decided.
 - server5: planned VMware ESXi 8 host for Vault + Grafana/Prometheus, outside OpenStack.
 - Blockers: second NIC for server2, IP reservations from the network admin (see `docs/network.md`).
 

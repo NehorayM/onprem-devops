@@ -17,7 +17,7 @@ None of these is reserved yet. Ask the network admin before relying on them.
 |---|---|---|
 | `10.1.50.5` | Control laptop (optional static) | not configured |
 | `10.1.50.10-12` | server1-3 | in use |
-| `10.1.50.13` | server4 | proposed |
+| `10.1.50.13` | server4 | in use |
 | `10.1.50.14` | server5 (ESXi host) | proposed |
 | `10.1.50.15` | Ubuntu VM on server5 (Vault, Grafana) | proposed |
 | `10.1.50.20-29` | MetalLB pool | proposed |

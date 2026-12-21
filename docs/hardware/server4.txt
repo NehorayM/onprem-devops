@@ -1,0 +1,38 @@
+host=server4 os=Ubuntu 24.04.5 LTS kernel=6.8.0-155-generic up=up 7 minutes date=2026-12-21T07:10:03Z
+model=HP HP EliteDesk 800 G2 SFF bios=N01 Ver. 02.17 11/01/2016 board=8054
+boot=UEFI
+CPU(s):                                  4
+Model name:                              Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz
+BIOS Model name:                         Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz To Be Filled By O.E.M. CPU @ 3.2GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      25%
+CPU max MHz:                             3600.0000
+Virtualization:                          VT-x
+L3 cache:                                6 MiB (1 instance)
+kvm=/dev/kvm avx=aes avx avx2 sse4_2 
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       464Mi        15Gi       1.7Mi       275Mi        15Gi
+Swap:          4.0Gi          0B       4.0Gi
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -2
+NAME                        SIZE TYPE TRAN   ROTA FSTYPE      MOUNTPOINTS MODEL
+sda                       465.8G disk sata      1                         TOSHIBA DT01ACA0
+├─sda1                        1G part           1 vfat        /boot/efi   
+├─sda2                        2G part           1 ext4        /boot       
+└─sda3                    462.7G part           1 LVM2_member             
+  └─ubuntu--vg-ubuntu--lv 462.7G lvm            1 ext4        /           
+sdb                       465.7G disk usb       1 iso9660                 WDC WD5000BMVW-11AMCS4
+├─sdb1                      3.8G part           1 iso9660                 
+├─sdb2                        5M part           1 vfat                    
+├─sdb3                      300K part           1                         
+└─sdb4                    461.9G part           1 ext4                    
+sr0                        1024M rom  sata      1                         hp HLDS DVDRW GUD1N
+/dev/mapper/ubuntu--vg-ubuntu--lv  455G  6.7G  425G   2% /
+00:02.0 VGA compatible controller: Intel Corporation HD Graphics 530 (rev 06)
+00:17.0 SATA controller: Intel Corporation Q170/Q150/B150/H170/H110/Z170/CM236 Chipset SATA Controller [AHCI Mode] (rev 31)
+00:1f.6 Ethernet controller: Intel Corporation Ethernet Connection (2) I219-LM (rev 31)
+nic=eno1 mac=a0:8c:fd:d2:69:81 speed=100 state=up
+eno1             UP             10.1.50.13/16 
+temps=40000 32000 
