@@ -8,7 +8,8 @@ Production-level on-prem platform on 5 physical servers: OpenStack (Kolla-Ansibl
 - `docs/status.md`: who is working on what right now.
 - `docs/servers.md` and `docs/network.md`: the facts.
 - `docs/team.md`: how to join.
-- `CONTRIBUTING.md`: how we work with git.
+- `docs/git-workflow.md`: how all teams work together in git, step by step, and the System team.
+- `CONTRIBUTING.md`: the short version.
 
 ## Working with Claude Code
 

@@ -5,12 +5,13 @@ Four pairs plus a leader, as in `docs/plan.md`. Add your name and the short log 
 | Pair | Names (log names) | Owns | Main repo |
 |---|---|---|---|
 | Team leader | @Hades | Repos, merge approvals, decisions, docs, daily sync | `docs` |
-| Infra & Platform | Nehoray (`nehoray`), | Ansible, OpenStack, Kubernetes VMs, MetalLB, ingress, storage, GitLab, Nexus | `infra-ansible` |
+| **System** | Nehoray (`nehoray`) + Claude Code | Ansible, switch, Ubuntu Server on the hosts, VMware ESXi, OpenStack | `infra-ansible` |
+| Infra & Platform | | Kubernetes VMs and kubeadm, MetalLB, ingress, storage, GitLab, Nexus | `infra-ansible` |
 | App & Test | | Chess App, tests, Dockerfile, Helm chart, MongoDB | `chess-app` |
 | CI/CD & GitOps | | GitLab CI, runners, Argo CD, promotion, branch protection, pipeline Slack | `ci-templates`, `gitops` |
 | Sec & Obs | | Vault, SonarQube, Trivy, Prometheus, Grafana, Loki, Alloy, alerts | `gitops` (platform apps) |
 
-Nehoray's pair is assumed to be Infra & Platform from the server work so far. Fix it if wrong.
+The System team (decided by Nehoray, 2026-12-21) takes the server-level part of the plan's Infra & Platform pair. The rest of Infra & Platform stays as in the plan unless the leader moves it. How the System team works: `docs/git-workflow.md`, section 11.
 
 ## Original split (3 sub-teams, before the plan)
 

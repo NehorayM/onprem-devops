@@ -37,6 +37,7 @@ Open gaps to raise with the leader:
 | Path | What |
 |---|---|
 | `docs/plan.md` | **The 7-day plan: decisions, pairs, day-by-day tasks, risks, definition of done** |
+| `docs/git-workflow.md` | **How all teams work in git** (branches, MRs, conflicts, secrets) and the System team section |
 | `docs/status.md` | **Who works on what right now.** Claims on servers and tasks. Read first. |
 | `docs/servers.md` | Every machine: IP, hardware, OS, role, state |
 | `docs/network.md` | LAN, IP plan, switch, open network questions |

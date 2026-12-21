@@ -1,12 +1,14 @@
 # How we work
 
+Full guide with step-by-step commands: `docs/git-workflow.md`. This file is the short version.
+
 ## Git
 
 - `main` is the truth about the real servers. Keep it accurate.
 - Pull before you start, push when you finish. Do not sit on unpushed claims.
 - Small direct commits to `main` are fine for: `docs/status.md`, `docs/log/`, typo fixes.
 - Everything else (playbooks, inventory, configs, decisions) goes on a branch and through a merge request with one reviewer from the team.
-- Branch names: `<name>/<short-topic>`, for example `nehoray/kolla-globals`.
+- Branch names: `feature/<team>-<topic>`, for example `feature/sys-kolla-globals` (see `docs/git-workflow.md`).
 - Commit messages: `<area>: <what>`, for example `ansible: add server4 to inventory`, `claim: server5 (nehoray)`.
 - Never force-push to `main`.
 
