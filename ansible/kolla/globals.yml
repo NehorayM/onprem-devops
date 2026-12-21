@@ -1,0 +1,26 @@
+---
+# Kolla-Ansible 2026.1 globals for the on-prem project. Managed in git: ansible/kolla/globals.yml
+# Copied to /etc/kolla/globals.yml on server2. passwords.yml stays ONLY on server2 (never in git).
+kolla_base_distro: "ubuntu"
+
+# Single controller: no HAProxy/keepalived. The API address is server2's own IP.
+kolla_internal_vip_address: "10.1.50.11"
+enable_haproxy: "no"
+enable_keepalived: "no"
+
+# network_interface is set PER HOST in the inventory (multinode). Do not set it here:
+# globals.yml is passed as extra-vars and would override the per-host values.
+
+# Neutron: Open vSwitch. veth-ext is the IP-less end of the veth pair on server2 (other end in br-lan).
+neutron_plugin_agent: "openvswitch"
+neutron_external_interface: "veth-ext"
+enable_neutron_provider_networks: "no"
+
+# Compute
+nova_compute_virt_type: "kvm"
+
+# Keep the first run small. Cinder comes in a second run.
+enable_cinder: "no"
+enable_fluentd: "no"
+enable_proxysql: "no"
+enable_horizon: "yes"

@@ -20,9 +20,10 @@ None of these is reserved yet. Ask the network admin before relying on them.
 | `10.1.50.13` | server4 | in use |
 | `10.1.50.14` | server5 (ESXi host) | in use |
 | `10.1.50.15` | Ubuntu VM on server5 (Vault, Grafana) | proposed |
-| `10.1.50.16-19` | More tooling VMs on server5 if needed (GitLab, Nexus, ...) | proposed |
+| `10.1.50.16` | gitlab VM on server5 | in use |
+| `10.1.50.17-19` | More tooling VMs on server5 if needed (GitLab, Nexus, ...) | proposed |
 | `10.1.50.20-29` | MetalLB pool | proposed |
-| about 20 addresses | OpenStack floating IPs | needed, range not chosen |
+| `10.1.50.100-119` | OpenStack floating IPs | checked free 2026-12-21, in use by OpenStack, NOT reserved yet |
 
 ## Kubernetes CIDRs
 

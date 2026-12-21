@@ -9,6 +9,7 @@ One row per claim. Remove the row when you are done (`/release`). A claim older 
 | Resource | Owner | Since | Doing |
 |---|---|---|---|
 | server5 | nehoray | 2026-12-21 | ESXi 8 up. Next: datastore check, Ubuntu VM for Vault + Grafana |
+| server1, server2, server3, server4, openstack | nehoray | 2026-12-21 | Kolla-Ansible deploy (server2 controller+network, 1/3/4 compute), server2 network change |
 
 Resources: `server1` … `server5`, `switch`, `ansible/`, `openstack`, `vault`, `gitlab`, or any service name.
 

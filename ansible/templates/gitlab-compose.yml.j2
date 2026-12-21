@@ -1,0 +1,25 @@
+# Managed by Ansible (ansible/gitlab.yml). Do not edit on the VM.
+services:
+  gitlab:
+    image: {{ gitlab_image }}
+    container_name: gitlab
+    hostname: gitlab
+    restart: always
+    shm_size: 256m
+    ports:
+      - "80:80"
+      - "443:443"
+      - "{{ gitlab_ssh_port }}:22"
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url '{{ gitlab_external_url }}'
+        gitlab_rails['gitlab_shell_ssh_port'] = {{ gitlab_ssh_port }}
+        gitlab_rails['time_zone'] = 'Asia/Jerusalem'
+        # Smaller footprint for an 8 GB VM. Monitoring lives on the obs stack instead.
+        puma['worker_processes'] = 2
+        sidekiq['concurrency'] = 10
+        prometheus_monitoring['enable'] = false
+    volumes:
+      - {{ gitlab_home }}/config:/etc/gitlab
+      - {{ gitlab_home }}/logs:/var/log/gitlab
+      - {{ gitlab_home }}/data:/var/opt/gitlab
