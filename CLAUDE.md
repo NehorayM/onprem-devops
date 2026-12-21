@@ -88,6 +88,7 @@ Rule applied (Nehoray, 2026-12-21): **where the proposal conflicts with our work
 
 | Path | What |
 |---|---|
+| `docs/openstack.md` | **OpenStack as built: topology, why each choice, how to operate, gotchas.** Read before touching OpenStack or server2's network |
 | `docs/plan.md` | **The 7-day plan: decisions, pairs, day-by-day tasks, risks, definition of done** |
 | `docs/placement-proposal.md` | Workload placement proposal (@Noam Kux). What we adopted is in this file, section "From the placement proposal" |
 | `docs/git-workflow.md` | **How all teams work in git** (branches, MRs, conflicts, secrets) and the System team section |
