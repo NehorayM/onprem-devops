@@ -41,6 +41,7 @@ Open gaps to raise with the leader:
 | server2 network | `eno1` + `veth-lan` in Linux bridge `br-lan` (holds `10.1.50.11/16`, eno1 MAC). `veth-ext` IP-less = `neutron_external_interface` | netplan `virtual-ethernets`, applied with a 180 s auto-rollback timer. Backup `/root/netplan-backup/`, rollback `/root/netplan-rollback.sh`. cloud-init network config disabled |
 | Floating IPs | `10.1.50.100-119` | Checked free by ping + ARP. Not reserved yet |
 | Test resources | `public` (10.1.50.100-119), `internal` 192.168.100.0/24, `router1`, image `cirros`, flavors incl. `m1.k8s-worker` | `ansible/kolla/init-cloud.sh` (idempotent) |
+| OpenStack users | `admin` (Kolla), `noamkux`, `ronco` (Infra team, cloud admin). Project `infra` for team VMs | Created with the CLI on server2, passwords set by a human in Horizon |
 | Cinder | not deployed | Second run, on server1 or server3 (~363 GB free each) |
 | ESXi 8.0U3e (free) | server5 `10.1.50.14`, host name `server5.localdomain` | NTP `pool.ntp.org`. VT-x enabled in BIOS. Free licence blocks write calls in the vSphere API (`PutUsbScanCodes` etc.) |
 | VM `gitlab` | server5, 2 vCPU / 8 GB / 80 GB thin, `10.1.50.16` | Ubuntu 24.04.5 via **autoinstall** (`gitlab-seed.iso` CIDATA on datastore1). User `gitlab` has **no password**: SSH key of NEHORAY-LAP only, passwordless sudo |

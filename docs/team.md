@@ -52,3 +52,13 @@ Emails are stored only in GitLab, not here. Passwords: random at creation, nobod
 | Nehoray | `root` for now | System | Administrator | Owner (via root) |
 
 Open: a personal account for Nehoray.
+
+## OpenStack accounts (Horizon http://10.1.50.11, domain `default`)
+
+| User | Who | Roles |
+|---|---|---|
+| `admin` | Kolla built-in, System team | admin on everything |
+| `noamkux` | Noam Kux, Infra | admin on project `admin` (whole cloud), admin + member on `infra` |
+| `ronco` | Ron Cohen, Infra | same as noamkux |
+
+Passwords are set by Nehoray in Horizon and changed by each user. Team VMs (Kubernetes etc.) go in project `infra`.
