@@ -18,7 +18,7 @@ Update this file whenever a fact about a machine changes. Raw output lives in `d
 | OS | Ubuntu 24.04.5, kernel 6.8 | Ubuntu 24.04.5 | Ubuntu 24.04.5 | Ubuntu 24.04.5, kernel 6.8 | ESXi 6.7 (old) → ESXi 8 planned |
 | Root FS / free in `ubuntu-vg` | 98G / ~363G | 98G / ~135G | 98G / ~362G | 455G / 0 (installer used the whole disk) | - |
 | Planned role | OpenStack compute | OpenStack controller + network | OpenStack compute | OpenStack compute | VMware ESXi 8 (no vCenter): Ubuntu VM with Vault, Prometheus, Grafana; other tooling if RAM allows |
-| State | ready | ready, needs 2nd NIC | ready | ready, UEFI | waiting for ESXi 8 ISO |
+| State | ready | ready, needs 2nd NIC | ready | ready, UEFI | ESXi 8 USB ready, installing |
 
 ## Notes
 
@@ -34,7 +34,7 @@ Update this file whenever a fact about a machine changes. Raw output lives in `d
 
 ## Adding a new server (checklist)
 
-1. Install Ubuntu Server 24.04.5 from one of the USB drives (WD My Passport or SanDisk).
+1. Install Ubuntu Server 24.04.5 from the SanDisk USB (the WD now holds the ESXi installer).
 2. Static IP in the installer: subnet `10.1.0.0/16`, gateway and DNS `10.1.0.254`, no search domain, no proxy.
 3. From the control machine: `ssh-copy-id`, then passwordless sudo in `/etc/sudoers.d/90-<user>`.
 4. Run `docs/hardware/collect.sh`, save output as `docs/hardware/<server>.txt`.

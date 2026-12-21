@@ -75,7 +75,7 @@ Open gaps to raise with the leader:
 
 - Plan day 1 (foundations). Servers are ready before the plan's Ansible base role exists.
 - server1-4: Ubuntu 24.04.5, SSH keys and passwordless sudo work, all answer `ansible physical -m ping`. Next: Kolla-Ansible (server2 controller + network, server1/3/4 compute).
-- server5: waiting for the ESXi 8 ISO (downloaded with a personal Broadcom account), then USB install.
+- server5: ESXi 8.0U3e USB installer ready on the WD (UEFI). Next: install, static `10.1.50.14`.
 - Blockers: second NIC for server2, IP reservations, tooling host RAM (see gaps above).
 
 ## Stack
