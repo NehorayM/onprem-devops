@@ -5,14 +5,33 @@ Personal preferences (language, who you are) go in your own `CLAUDE.local.md`, w
 
 ## Goal
 
-Build a production-level, on-premises platform for a new web application, on physical servers, as a team.
-Layers: physical servers → OpenStack (Kolla-Ansible) → Kubernetes in VMs → CI/CD, GitOps, monitoring, the app.
-Later phase (out of scope now): move to Azure with managed services and Terraform.
+**The plan is `docs/plan.md`** (7-day plan, Dec 20 2026, by the team leader). Read it before any task and stay in sync with it. If this file and the plan disagree, the plan wins; flag the gap to your human instead of silently picking one.
+
+By the end of day 7 the **Chess App** runs in `review-<mr-id>`, `stg` and `prod` namespaces on a 3-node kubeadm cluster, in VMs on our own OpenStack. Every change reaches the cluster through GitLab CI and Argo CD, never by hand.
+Layers: physical servers → OpenStack (Kolla-Ansible + KVM) → 3 Kubernetes VMs → GitLab CI, Argo CD, Vault, monitoring, the app.
+Later phase (out of scope now): move to Azure.
+
+## Physical servers vs the plan
+
+The plan assumes 3 OpenStack hosts plus a tooling host outside OpenStack. We have 5 machines:
+
+| Server | Role | Plan item |
+|---|---|---|
+| server2 `10.1.50.11` | OpenStack controller + network node (only SSD, 6 cores) | "controller on one host" |
+| server1, server3, server4 `10.1.50.10/12/13` | OpenStack compute, one Kubernetes VM each | "compute on all three", "one VM on each physical host" |
+| server5 `10.1.50.14` | VMware ESXi 8 (free, Host Client only, **no vCenter**). VMs for the tooling host | "tooling host outside OpenStack" |
+
+Open gaps to raise with the leader:
+- **Tooling host RAM:** server5 has 16GB. GitLab (~4-8GB) + Nexus (~4GB) + SonarQube (~4GB) + Vault do not all fit. Decide what moves (for example SonarQube or Nexus into the cluster) or get more RAM.
+- **server2 has one NIC.** Kolla-Ansible's network node needs a second interface without an IP (`neutron_external_interface`). Fix: USB adapter, or a veth pair on a Linux bridge (apply with `netplan try`).
+- **Jenkins vs GitLab CI:** mentor's written OK needed on day 1.
+- **Floating IPs and MetalLB ranges** must be reserved with the network admin (`docs/network.md`).
 
 ## Where things are
 
 | Path | What |
 |---|---|
+| `docs/plan.md` | **The 7-day plan: decisions, pairs, day-by-day tasks, risks, definition of done** |
 | `docs/status.md` | **Who works on what right now.** Claims on servers and tasks. Read first. |
 | `docs/servers.md` | Every machine: IP, hardware, OS, role, state |
 | `docs/network.md` | LAN, IP plan, switch, open network questions |
@@ -49,29 +68,31 @@ Later phase (out of scope now): move to Azure with managed services and Terrafor
 
 ## Current phase (update when it changes)
 
-- server1-3: Ubuntu 24.04.5 installed, SSH keys and passwordless sudo work. Next: Kolla-Ansible (server2 controller + network, server1/3 compute).
-- server4: Ubuntu 24.04.5 ready at `10.1.50.13`, role not decided.
-- server5: planned VMware ESXi 8 host for Vault + Grafana/Prometheus, outside OpenStack.
-- Blockers: second NIC for server2, IP reservations from the network admin (see `docs/network.md`).
+- Plan day 1 (foundations). Servers are ready before the plan's Ansible base role exists.
+- server1-4: Ubuntu 24.04.5, SSH keys and passwordless sudo work, all answer `ansible physical -m ping`.
+- server5: waiting for the ESXi 8 ISO (downloaded with a personal Broadcom account), then USB install.
+- Blockers: second NIC for server2, IP reservations, tooling host RAM (see gaps above).
 
-## Target stack
+## Stack (from `docs/plan.md`)
 
 | Area | Tool |
 |---|---|
-| Server provisioning | Ansible |
-| Private cloud | OpenStack via Kolla-Ansible 2026.1 |
-| Source code + deploy config | Self-hosted GitLab |
-| Container orchestration | Kubernetes in OpenStack VMs (kubeadm or RKE2) |
-| CNI / LB / Ingress / Storage | Calico, MetalLB, Ingress-NGINX, Longhorn or NFS |
-| Certificates | cert-manager |
-| CI | Jenkins master + agent |
-| Image builds | Kaniko or BuildKit |
-| Static analysis / scanning | SonarQube, Trivy |
-| Notifications | Slack |
-| GitOps | ArgoCD |
-| Registry / artifacts | Nexus |
-| Secrets | Vault + External Secrets Operator |
-| Monitoring | Prometheus, Grafana, Loki, Alertmanager to Slack |
-| App | Web app with users, login sessions, MongoDB |
-| Tests | pytest + Selenium |
-| Environments | dev / stg / main |
+| Server provisioning | Ansible (repo `infra-ansible`) |
+| Private cloud | OpenStack 2026.1 via Kolla-Ansible, KVM, Ubuntu 24.04 hosts |
+| Kubernetes | kubeadm, 3 VMs, one per compute host |
+| LB / Ingress / Storage | MetalLB, Gateway API or a maintained ingress controller (**not ingress-nginx, retired March 2026**), Cinder CSI or local-path |
+| Source control and CI | Self-hosted GitLab + GitLab CI runners (Jenkins only if the mentor rejects GitLab CI) |
+| CD | Argo CD watching a separate `gitops` repo |
+| Registry | Nexus: Docker hosted + Helm repo |
+| Secrets | Vault (not dev mode), GitLab CI via JWT auth, pods via Vault Agent Injector or External Secrets Operator |
+| Security | SonarQube quality gate, Trivy image scan |
+| Observability | Prometheus, Grafana, Loki, Grafana Alloy, Alertmanager |
+| Notifications | Slack from GitLab CI, Argo CD, Alertmanager |
+| App | Chess App, users, sessions, MongoDB behind one data-access layer (later Postgres) |
+| Tests | Unit, Selenium integration, smoke, full regression on stg |
+| Environments | `review-<mr-id>`, `stg`, `prod` namespaces in one cluster |
+| Branching / versions | GitLab Flow: `feature/*` → `main` → `prod` (leader only). SemVer tags, build once, promote by digest |
+
+## Repos (in GitLab, per the plan)
+
+`infra-ansible`, `chess-app`, `ci-templates`, `gitops`, `docs`. This GitHub repo (`NehorayM/onprem-devops`) is the bootstrap docs repo until GitLab is up; then it moves to the `docs` repo.

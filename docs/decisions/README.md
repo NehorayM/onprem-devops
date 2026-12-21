@@ -27,4 +27,4 @@ What this forces or breaks.
 |---|---|---|
 | 0001 | Servers stay in one flat VLAN 1 | accepted |
 | 0002 | OpenStack with Kolla-Ansible on Ubuntu 24.04 | accepted |
-| 0003 | server5 runs VMware ESXi 8 for Vault and Grafana | proposed |
+| 0003 | server5 runs VMware ESXi 8 as tooling host, no vCenter | accepted |

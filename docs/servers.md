@@ -17,7 +17,7 @@ Update this file whenever a fact about a machine changes. Raw output lives in `d
 | Boot key | F12 | F9 | F9 | F9 | F9 |
 | OS | Ubuntu 24.04.5, kernel 6.8 | Ubuntu 24.04.5 | Ubuntu 24.04.5 | Ubuntu 24.04.5, kernel 6.8 | ESXi 6.7 (old) → ESXi 8 planned |
 | Root FS / free in `ubuntu-vg` | 98G / ~363G | 98G / ~135G | 98G / ~362G | 455G / 0 (installer used the whole disk) | - |
-| Planned role | OpenStack compute | OpenStack controller + network | OpenStack compute | not decided (OpenStack compute?) | VMware host: Vault, Prometheus, Grafana |
+| Planned role | OpenStack compute | OpenStack controller + network | OpenStack compute | OpenStack compute | VMware ESXi 8 tooling host (no vCenter) |
 | State | ready | ready, needs 2nd NIC | ready | ready, UEFI | waiting for ESXi 8 ISO |
 
 ## Notes

@@ -14,8 +14,10 @@ Resources: `server1` … `server5`, `switch`, `ansible/`, `openstack`, `vault`, 
 
 ## Next up (unclaimed)
 
-- [ ] Decide server4 role (OpenStack compute?).
+- [ ] Day 1: Ansible base role (users, SSH keys, packages, NTP, firewall) on server1-4.
 - [ ] Get a USB network adapter for server2 (second NIC for Kolla-Ansible).
+- [ ] Day 1: network plan for OpenStack (provider + internal networks, floating IPs).
+- [ ] Decide which tooling services fit on server5 (16GB).
 - [ ] Ask the network admin the questions in `docs/network.md`.
 - [ ] Prepare Kolla-Ansible config (`globals.yml`, multinode inventory). Decide the deploy host.
 - [ ] Decide the OpenStack storage layout (Cinder on LVM? which server?).
