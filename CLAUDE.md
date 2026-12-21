@@ -27,10 +27,30 @@ The plan assumes 3 OpenStack hosts plus a tooling host outside OpenStack. We hav
 | server5 `10.1.50.14` | VMware ESXi 8 (free, Host Client only, **no vCenter**). Ubuntu VM with **Vault and Grafana + Prometheus**, outside OpenStack (our decision), plus other tooling if RAM allows | "tooling host outside OpenStack" (the plan puts Prometheus/Grafana in the cluster: open gap) |
 
 Open gaps to raise with the leader:
-- **Tooling host RAM:** server5 has 16GB. GitLab (~4-8GB) + Nexus (~4GB) + SonarQube (~4GB) + Vault do not all fit. Decide what moves (for example SonarQube or Nexus into the cluster) or get more RAM.
-- **server2 has one NIC.** Kolla-Ansible's network node needs a second interface without an IP (`neutron_external_interface`). Fix: USB adapter, or a veth pair on a Linux bridge (apply with `netplan try`).
+- **Tooling host RAM:** server5 has 16GB. GitLab (8GB, running) + Nexus (~4GB) + SonarQube (~4GB) + Vault do not all fit. Decide what moves (for example SonarQube or Nexus into the cluster) or get more RAM.
 - **Jenkins vs GitLab CI:** mentor's written OK needed on day 1.
-- **Floating IPs and MetalLB ranges** must be reserved with the network admin (`docs/network.md`).
+- **Floating IPs and MetalLB ranges** are in use but not reserved with the network admin (`docs/network.md`).
+- **Kolla images:** we run the upstream quay.io test images. Production needs our own images (kolla-build) in our registry.
+
+## Infrastructure as built (2026-12-21)
+
+| Thing | Where | How it was set up |
+|---|---|---|
+| OpenStack 2026.1 (Kolla-Ansible `stable/2026.1`, 22.2.1) | server2 controller + network + monitoring, server1/3/4 compute (KVM) | Run **on server2** from venv `~/kolla-venv`, inventory `~/multinode`, config `/etc/kolla/`. Git copies: `ansible/kolla/globals.yml`, `ansible/kolla/multinode`. `passwords.yml` only on server2, never in git |
+| OpenStack API / Horizon | `10.1.50.11` (no HAProxy, no keepalived, VIP = server2 IP) | `enable_haproxy: no` |
+| server2 network | `eno1` + `veth-lan` in Linux bridge `br-lan` (holds `10.1.50.11/16`, eno1 MAC). `veth-ext` IP-less = `neutron_external_interface` | netplan `virtual-ethernets`, applied with a 180 s auto-rollback timer. Backup `/root/netplan-backup/`, rollback `/root/netplan-rollback.sh`. cloud-init network config disabled |
+| Floating IPs | `10.1.50.100-119` | Checked free by ping + ARP. Not reserved yet |
+| Cinder | not deployed | Second run, on server1 or server3 (~363 GB free each) |
+| ESXi 8.0U3e (free) | server5 `10.1.50.14`, host name `server5.localdomain` | NTP `pool.ntp.org`. VT-x enabled in BIOS. Free licence blocks write calls in the vSphere API (`PutUsbScanCodes` etc.) |
+| VM `gitlab` | server5, 2 vCPU / 8 GB / 80 GB thin, `10.1.50.16` | Ubuntu 24.04.5 via **autoinstall** (`gitlab-seed.iso` CIDATA on datastore1). User `gitlab` has **no password**: SSH key of NEHORAY-LAP only, passwordless sudo |
+| GitLab EE Free `19.6.4-ee.0` | `http://10.1.50.16`, git SSH on port 2222 | `ansible/gitlab.yml` + `templates/gitlab-compose.yml.j2`, Docker Compose in `/srv/gitlab`. **Free tier, no Ultimate** (decided 2026-12-21). Initial root password is in the container at `/etc/gitlab/initial_root_password` for 24 h: read it yourself, never print it into chat or git |
+
+Gotchas found (do not repeat):
+- `globals.yml` is passed to Kolla as extra-vars and beats inventory host vars. Never set `network_interface` there; set it per host in `multinode`.
+- Kolla prechecks refuse quay.io images unless `--use-test-images` (prechecks only, deploy has no such flag).
+- On server2 Kolla runs with `ansible_connection=local`: set `ansible_python_interpreter=/usr/bin/python3` (venv has no docker module).
+- The ESXi browser console takes arrow keys and Enter but not typed characters from automation. Use autoinstall for new VMs; the one `yes` confirmation is typed by a human.
+- The Ubuntu installer must not reuse an IP: server4 was installed with server3's IP once.
 
 ## From the placement proposal (`docs/placement-proposal.md`, @Noam Kux, 2026-12-21)
 
@@ -75,7 +95,8 @@ Rule applied (Nehoray, 2026-12-21): **where the proposal conflicts with our work
 | `docs/decisions/` | Decision records, one file each (why we chose X) |
 | `docs/log/` | Work log, one file per day per person: `YYYY-MM-DD-<name>.md` |
 | `docs/team.md` | Team members, sub-teams, owners |
-| `ansible/` | Inventory and playbooks. Run Ansible from inside this folder |
+| `ansible/` | Inventory and playbooks. Run Ansible from inside this folder. `gitlab.yml` = GitLab on Docker Compose, `kolla/` = OpenStack config (runs on server2) |
+| `tools/` | `make-esxi-usb.sh` (ESXi USB installer), `esxi-sendkeys.py` (blocked by the free ESXi licence, kept for paid licences) |
 | `docs/hardware/` | Raw hardware output per server, and the collect script |
 | `docs/photos/` | Photos of switch, cabling, screens |
 | `.claude/commands/` | Team slash commands: `/start`, `/claim`, `/release`, `/log`, `/handoff` |
@@ -105,10 +126,11 @@ Rule applied (Nehoray, 2026-12-21): **where the proposal conflicts with our work
 
 ## Current phase (update when it changes)
 
-- Plan day 1 (foundations). Servers are ready before the plan's Ansible base role exists.
-- server1-4: Ubuntu 24.04.5, SSH keys and passwordless sudo work, all answer `ansible physical -m ping`. Next: Kolla-Ansible (server2 controller + network, server1/3/4 compute).
-- server5: ESXi 8.0.3 running at `10.1.50.14`, Host Client `https://10.1.50.14/ui`. Next: Ubuntu VM `10.1.50.15` for Vault + Grafana.
-- Blockers: second NIC for server2, IP reservations, tooling host RAM (see gaps above).
+- Plan days 1-2. System team (Nehoray + Claude) holds the claim on server1-4 and server5.
+- **OpenStack:** bootstrap-servers and prechecks passed on all four. `kolla-ansible deploy` running on server2 (`~/kolla-deploy.log`). Next: post-deploy, external network `10.1.50.100-119`, test VM with a floating IP (day-2 gate).
+- **GitLab:** container `gitlab/gitlab-ee:19.6.4-ee.0` healthy on `10.1.50.16`, web UI finishing its first start. Next: root login, group and the 5 repos (leader), Runners VM.
+- **server5:** ESXi 8 at `10.1.50.14`. Next VM: `10.1.50.15` for Vault + Prometheus + Grafana.
+- Blockers: IP reservations with the network admin, tooling host RAM (see gaps above).
 
 ## Stack
 
@@ -126,7 +148,7 @@ Our original target stack, with the plan's choices added. Where the plan changed
 | Certificates | cert-manager (original, not in the plan) |
 | Image builds | Kaniko or BuildKit (original, not in the plan) |
 | CI | Original and the assignment: Jenkins controller + agent. Plan: GitLab CI runners, needs the mentor's written OK; Jenkins is the fallback |
-| Source control | Self-hosted GitLab |
+| Source control | Self-hosted GitLab EE, Free tier (no Ultimate), on the ESXi VM `gitlab` |
 | CD | Argo CD watching a separate `gitops` repo |
 | Registry | Nexus: Docker hosted + Helm repo |
 | Secrets | Vault (not dev mode), GitLab CI via JWT auth, pods via Vault Agent Injector or External Secrets Operator |
