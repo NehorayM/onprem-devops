@@ -12,6 +12,14 @@ Four pairs plus a leader, as in `docs/plan.md`. Add your name and the short log 
 
 Nehoray's pair is assumed to be Infra & Platform from the server work so far. Fix it if wrong.
 
+## Original split (3 sub-teams, before the plan)
+
+Kept for reference. The plan's 4 pairs above replace it for the 7-day sprint.
+
+- **Platform:** servers, Ansible, OpenStack, GitLab, Kubernetes, Nexus, Vault, networking, switch.
+- **CI/CD and Security:** Jenkins, pipelines, SonarQube, Trivy, Slack, ArgoCD, Helm.
+- **App and Observability:** web app, MongoDB, tests, Docker, Prometheus, Grafana, Loki.
+
 ## Daily rhythm
 
 - Morning sync, 15 minutes: done, next, blocked.

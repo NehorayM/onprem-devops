@@ -1,6 +1,6 @@
 # Chess App DevOps project: 7-day work plan
 
-Dec 20, 2026 · @Hades · Source of truth for scope, owners and schedule. `CLAUDE.md` summarizes it; if they disagree, this file wins until the leader changes it.
+Dec 20, 2026 · @Hades · Source of truth for scope, owners and schedule. What we already built and decided on the real servers comes first (see `CLAUDE.md`, "Order of authority").
 
 ## Goal and key decisions
 
