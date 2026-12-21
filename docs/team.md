@@ -34,3 +34,20 @@ Kept for reference. The plan's 4 pairs above replace it for the 7-day sprint.
 3. Add yourself to the table above.
 4. Ask Infra & Platform to add your SSH public key to the servers you need.
 5. Run `/start`.
+
+## GitLab accounts (http://10.1.50.16, created 2026-12-21)
+
+Emails are stored only in GitLab, not here. Passwords: random at creation, nobody knows them. An admin sets a temporary password in **Admin → Users → Edit**; GitLab forces a change at first login. No SMTP yet, so "forgot password" emails do not work.
+
+| Name | GitLab user | Team role | GitLab instance | Group `do30` |
+|---|---|---|---|---|
+| Meytar Bialogorsky | `meytar` | Team leader | **Administrator** | Owner |
+| Dan Zaborov | `danza` | CI/CD | **Administrator** | Owner |
+| Amir Gablinger | `amir` | CI/CD management | **Administrator** | Owner |
+| Gal Elhiani | `galelhiani` | Head of Security & Observability | **Administrator** | Owner |
+| Noam Kux | `noamkux` | Infra | Regular | Maintainer |
+| Ron Cohen | `ronco` | Infra | Regular | Maintainer |
+| Amir Malul | `amirmalul` | Head of Development | Regular | Maintainer |
+| Nehoray | `root` for now | System | Administrator | Owner (via root) |
+
+Open: a personal account for Nehoray, and the 9th teammate (not on the Slack list yet).
