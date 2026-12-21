@@ -42,3 +42,9 @@ Update this file whenever a fact about a machine changes. Raw output lives in `d
 4. Run `docs/hardware/collect.sh`, save output as `docs/hardware/<server>.txt`.
 5. Add it to `ansible/inventory.ini` and to the table above.
 6. Log it in `docs/log/`.
+
+## VMs on server5 (ESXi)
+
+| VM | vCPU | RAM | Disk | IP | State |
+|---|---|---|---|---|---|
+| gitlab | 2 | 8 GB | 80 GB thin | `10.1.50.16` (planned) | Created, powered off. Needs VT-x enabled in server5 BIOS before it can boot |
