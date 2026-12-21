@@ -32,11 +32,42 @@ Open gaps to raise with the leader:
 - **Jenkins vs GitLab CI:** mentor's written OK needed on day 1.
 - **Floating IPs and MetalLB ranges** must be reserved with the network admin (`docs/network.md`).
 
+## From the placement proposal (`docs/placement-proposal.md`, @Noam Kux, 2026-12-21)
+
+Rule applied (Nehoray, 2026-12-21): **where the proposal conflicts with our work or decisions, ours stays. Everything that does not conflict is adopted below.**
+
+### Adopted
+- **Why tools live on ESXi:** GitLab, Vault and observability stay outside OpenStack on purpose. If the cloud goes down, the code, the secrets and the logs needed to fix it are still there.
+- **Resource rules:** each OpenStack compute node keeps ~3 GB for the OS and Kolla agents (~13 GB left for VMs). ESXi keeps ~2 GB (~14 GB left). **RAM is never overcommitted** (a VM that runs out gets killed). CPU may be overcommitted.
+- **server5 VM `gitlab`:** 2 vCPU (per the proposal), 8 GB RAM (ours), 80 GB thin disk, IP `10.1.50.16`. GitLab run with Docker Compose, installed by Ansible. Also holds Terraform state.
+- **GitLab Runners** in their own VM, Docker executor. Placement still open: server5 RAM is tight, fallback is server4.
+- **Edge VM** (NGINX + bastion, 1 vCPU / 1 GB): the single entry point from the LAN into OpenStack and Kubernetes.
+- **Kubernetes:** 1 control plane VM + 2 worker VMs, one per compute host. Control plane gets 2 vCPU / 4 GB, workers 2 vCPU / 6 GB.
+- **Extra cluster platform:** Argo Rollouts (canary, blue/green), Kyverno (policies, image signature check), Falco (runtime detection), Cosign (image signing in CI), Redis (cache, next to the app's DB), Tempo (traces), ephemeral per-branch environments (= the plan's `review-<mr-id>`).
+- **Delivery flow:** push to GitLab → Runner builds, SonarQube scans the code, Trivy scans the image, Cosign signs → push to the registry (Nexus) → Argo CD syncs → Kyverno verifies the signature → Argo Rollouts shifts traffic → Falco and Alloy watch, all visible in Grafana.
+- **Network details:** network node NIC in a Linux bridge holding the server IP, veth pair to Neutron's external interface (our server2). MTU 1500 on hosts, 1400 for the Kubernetes CNI. MetalLB in L2 mode gives the ingress IP. Terraform state in GitLab's HTTP backend with locking.
+- **Open item added:** confirm the wall jack has no MAC limit or port security, because floating IPs add MAC addresses on the LAN.
+
+### Not adopted (conflict, ours stays)
+| Topic | Ours (kept) | Proposal |
+|---|---|---|
+| OpenStack controller + network | **server2** (decision 0002) | server1 |
+| Which hosts are compute | server1, server3, server4 | server2, server3, server4 |
+| Switch | Flat VLAN 1 (decision 0001) | Add tagged VLAN 10 for tunnels and storage |
+| Vault + monitoring on server5 | One Ubuntu VM `10.1.50.15` with Vault, Prometheus, Grafana (decision 0003) | Separate `vault` and `obs` VMs |
+| GitLab RAM | 8 GB | 4 GB |
+| Registry | Nexus (plan) | Harbor |
+| App database | MongoDB (plan) | PostgreSQL |
+| Ingress | Gateway API / maintained controller (plan) | Istio + edge NGINX |
+| Metrics backend | Prometheus | Mimir |
+| Cinder storage host | Not decided (server1 and server3 have ~363 GB free, server2 135 GB, server4 0) | server1 |
+
 ## Where things are
 
 | Path | What |
 |---|---|
 | `docs/plan.md` | **The 7-day plan: decisions, pairs, day-by-day tasks, risks, definition of done** |
+| `docs/placement-proposal.md` | Workload placement proposal (@Noam Kux). What we adopted is in this file, section "From the placement proposal" |
 | `docs/git-workflow.md` | **How all teams work in git** (branches, MRs, conflicts, secrets) and the System team section |
 | `docs/status.md` | **Who works on what right now.** Claims on servers and tasks. Read first. |
 | `docs/servers.md` | Every machine: IP, hardware, OS, role, state |

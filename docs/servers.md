@@ -29,7 +29,7 @@ Update this file whenever a fact about a machine changes. Raw output lives in `d
 - Updates pending on server1-3 (45 on server1). Not applied yet, by decision. Ask before running.
 - Kolla-Ansible needs 2 NICs on the network node: server2 needs a USB network adapter.
 - server4 was installed with `10.1.50.12` by mistake (same as server3), which caused packet loss on server3. Fixed on 2026-12-21 to `10.1.50.13`. Backup of the old netplan file in `/root/50-cloud-init.yaml.bak`.
-- server4 root LV already uses the whole disk, unlike server1-3. Shrinking ext4 needs downtime, so storage planning for it is different.
+- server4 root LV already uses the whole disk, unlike server1-3. Shrinking ext4 needs downtime, so storage planning for it is different. server4 has no second disk (checked 2026-12-21; the earlier `sdb` was the WD USB install drive).
 - server5 came from another group, who approved a reset. Its old VMs were never checked (no login). Wiped on 2026-12-21: fresh ESXi 8 install with "overwrite VMFS datastore" (not upgrade, which would have kept the unknown root password).
 - server5 installer warnings: CPU (i5-6500) may not be supported after ESXi 8, TPM 1.2 not used by ESXi 8. Both harmless for us.
 - server5 HTTPS certificate is the self-signed default (CN `localhost.localdomain`), SHA256 `78:D8:6D:33:62:73:FE:A6:6D:3A:0F:3D:C8:F5:B1:1A:FF:43:DA:9A:C6:90:9A:B7:28:8D:F8:E1:8F:0E:6B:52`. Browsers warn; check this fingerprint before accepting.
