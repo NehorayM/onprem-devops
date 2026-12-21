@@ -48,6 +48,7 @@ Emails are stored only in GitLab, not here. Passwords: random at creation, nobod
 | Noam Kux | `noamkux` | Infra | Regular | Maintainer |
 | Ron Cohen | `ronco` | Infra | Regular | Maintainer |
 | Amir Malul | `amirmalul` | Head of Development | Regular | Maintainer |
+| Tomer Bahar | `tomerbahar` | R&D dev | Regular | Maintainer |
 | Nehoray | `root` for now | System | Administrator | Owner (via root) |
 
-Open: a personal account for Nehoray, and the 9th teammate (not on the Slack list yet).
+Open: a personal account for Nehoray.
